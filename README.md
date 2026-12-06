@@ -7,9 +7,9 @@ Implementasi program **TypeScript** terkompilasi ke **JavaScript**, dipadukan de
 
 ## 1. Identitas Kelompok
 > *(Silakan lengkapi nama & NIM anggota kelompok sebelum pengumpulan ke GitHub)*
-- Anggota 1: `[Nama Lengkap]` — `[NIM]`
-- Anggota 2: `[Nama Lengkap]` — `[NIM]`
-- Anggota 3: `[Nama Lengkap]` — `[NIM]`
+- Anggota 1: layana Balin Santoso
+- Anggota 2: Emir Rafael
+- Anggota 3: Andi Khoiri yahya
 
 ## 2. Profil Singkat Mitra & Permasalahan
 - **Nama Mitra:** Cafe Pingopi
