@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cafe Pingopi — Point of Sale & Pemesanan Menu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="pos-shell">
+      <!-- SIDEBAR KIRI -->
+      <aside class="sidebar">
+        <div>
+          <div class="brand">
+            <div class="brand-logo">☕</div>
+            <div>
+              <div class="brand-name">PINGOPI</div>
+              <div class="brand-sub">Cafe & Roastery POS</div>
+            </div>
+          </div>
+
+          <nav class="side-nav" aria-label="Navigasi Utama">
+            <button type="button" class="nav-item active" data-nav="menu">
+              <span class="nav-icon">🍽️</span>
+              <span>Menu Cafe</span>
+            </button>
+            <button type="button" class="nav-item" data-nav="history">
+              <span class="nav-icon">🧾</span>
+              <span>Riwayat Struk</span>
+            </button>
+          </nav>
+
+          <div class="promo-hint-box">
+            <div class="promo-hint-title">Kode Promo Aktif</div>
+            <div class="promo-chip">PINGOPI10 (10%)</div>
+            <div class="promo-chip">HEMAT5K (Rp 5.000)</div>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="staff-card">
+            <div class="staff-avatar">RN</div>
+            <div>
+              <div class="staff-name">Rina Wijaya</div>
+              <div class="staff-role">Kasir Shift Pagi</div>
+            </div>
+          </div>
+          <div class="staff-card">
+            <div class="staff-avatar alt">BS</div>
+            <div>
+              <div class="staff-name">Bagus Setiawan</div>
+              <div class="staff-role">Head Barista</div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- KONTEN UTAMA TENGAH -->
+      <main class="main-area">
+        <!-- Top Search Bar -->
+        <header class="top-bar">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Cari menu paketan, makanan, kopi, atau snack..."
+              autocomplete="off"
+            />
+          </div>
+          <div class="store-badge">
+            <span class="dot-online"></span>
+            <span>Buka • 08:00 - 23:00</span>
+          </div>
+        </header>
+
+        <!-- View: Menu -->
+        <section id="menuView" class="view-section">
+          <div class="menu-section-header">
+            <div>
+              <h2>Pilihan Menu Cafe Pingopi</h2>
+              <p>Pilih kategori: Paketan, Makanan, Minuman, dan Snack</p>
+            </div>
+          </div>
+          <div class="category-row" id="categoryList"></div>
+          <div class="menu-grid" id="menuGrid"></div>
+        </section>
+
+        <!-- View: Riwayat Struk -->
+        <section id="historyView" class="view-section hidden">
+          <div class="history-header">
+            <h2>Riwayat Transaksi & Struk Pembayaran</h2>
+            <p>Klik "Lihat Struk" untuk meninjau atau mencetak ulang bukti pembayaran.</p>
+          </div>
+          <div class="history-list" id="historyList"></div>
+        </section>
+
+        <!-- Bottom Bar: Meja Aktif -->
+        <footer class="bottom-tables">
+          <div class="active-tables-bar" id="activeTablesBar"></div>
+        </footer>
+      </main>
+
+      <!-- PANEL KANAN: PESANAN & PEMBAYARAN -->
+      <aside class="order-panel">
+        <div class="order-header">
+          <div class="order-title-group">
+            <select id="tableSelect" class="table-select" aria-label="Pilih Meja">
+              <option value="Meja 1">Meja 1</option>
+              <option value="Meja 2">Meja 2</option>
+              <option value="Meja 3">Meja 3</option>
+              <option value="Meja 4" selected>Meja 4</option>
+              <option value="Meja 5">Meja 5</option>
+              <option value="Meja VIP">Meja VIP</option>
+            </select>
+            <input
+              id="customerNameInput"
+              type="text"
+              class="customer-input"
+              placeholder="Nama Pelanggan..."
+              value="Tamu Pingopi"
+            />
+          </div>
+          <span class="edit-badge" title="Pesanan Aktif">✏️</span>
+        </div>
+
+        <!-- Toggle Tipe Layanan -->
+        <div class="service-toggle" role="tablist" aria-label="Tipe Layanan">
+          <button type="button" class="service-btn active" data-service="Dine In">Dine In</button>
+          <button type="button" class="service-btn" data-service="Take Away">Take Away</button>
+          <button type="button" class="service-btn" data-service="Delivery">Delivery</button>
+        </div>
+
+        <!-- Daftar Item Keranjang -->
+        <div class="cart-list" id="cartItems"></div>
+
+        <!-- Kode Promo -->
+        <div class="promo-bar">
+          <input
+            id="promoInput"
+            type="text"
+            placeholder="Kode promo (cth: PINGOPI10)"
+            autocomplete="off"
+          />
+          <button type="button" id="applyPromoBtn">Pakai</button>
+        </div>
+
+        <!-- Ringkasan Harga -->
+        <div class="order-summary" id="orderSummaryBox"></div>
+
+        <!-- Pilihan Metode Pembayaran -->
+        <div class="payment-section">
+          <div class="payment-label">Metode Pembayaran</div>
+          <div class="payment-methods">
+            <button type="button" class="pay-method-btn" data-payment="Tunai">
+              <span class="pay-icon">💵</span>
+              <span>Tunai</span>
+            </button>
+            <button type="button" class="pay-method-btn" data-payment="Kartu">
+              <span class="pay-icon">💳</span>
+              <span>Kartu</span>
+            </button>
+            <button type="button" class="pay-method-btn active" data-payment="QRIS">
+              <span class="pay-icon">📱</span>
+              <span>QRIS</span>
+            </button>
+          </div>
+
+          <div id="paymentExtraBox"></div>
+          <div id="paymentError" class="payment-error hidden" role="alert"></div>
+        </div>
+
+        <button type="button" id="placeOrderBtn" class="btn-place-order">
+          Buat Pesanan & Cetak Struk
+        </button>
+      </aside>
+    </div>
+
+    <!-- MODAL STRUK PEMBAYARAN -->
+    <div id="receiptModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+      <div class="modal-card">
+        <div class="modal-top">
+          <h3>Struk Pembayaran</h3>
+          <button type="button" id="closeReceiptBtn" class="modal-close" aria-label="Tutup">✕</button>
+        </div>
+        <div class="modal-body" id="receiptBody"></div>
+        <div class="modal-actions">
+          <button type="button" id="copyReceiptBtn" class="btn-secondary">Salin Teks</button>
+          <button type="button" id="printReceiptBtn" class="btn-secondary">Cetak Struk</button>
+          <button type="button" id="newOrderBtn" class="btn-primary">Pesanan Baru</button>
+        </div>
+      </div>
+    </div>
+
+    <script defer src="./dist/app.bundle.js"></script>
+  </body>
+</html>
