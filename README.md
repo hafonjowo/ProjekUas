@@ -6,7 +6,6 @@ Implementasi program **TypeScript** terkompilasi ke **JavaScript**, dipadukan de
 ---
 
 ## 1. Identitas Kelompok
-> *(Silakan lengkapi nama & NIM anggota kelompok sebelum pengumpulan ke GitHub)*
 - Anggota 1: layana Balin Santoso
 - Anggota 2: Emir Rafael
 - Anggota 3: Andi Khoiri yahya
